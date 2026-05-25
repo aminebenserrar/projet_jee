@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Historique des ventes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="h3 mb-1">Historique des ventes</h2>
+            <div class="text-muted">Connecte : <strong sec:authentication="name"></strong></div>
+        </div>
+        <a th:href="@{/articles}" class="btn btn-secondary">Retour au stock</a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                <tr>
+                    <th>ID Commande</th>
+                    <th>Date de vente</th>
+                    <th>Client</th>
+                    <th>Articles</th>
+                    <th>Quantites</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="commande : ${commandes}">
+                    <td th:text="'#' + ${commande.id}"></td>
+                    <td th:text="${commande.dateCommande}"></td>
+                    <td><span class="badge text-bg-primary" th:text="${commande.utilisateur.login}"></span></td>
+                    <td>
+                        <div th:each="ligne : ${commande.lignes}" th:text="${ligne.nomArticle}"></div>
+                    </td>
+                    <td>
+                        <div th:each="ligne : ${commande.lignes}">
+                            <span class="badge text-bg-light border" th:text="${ligne.quantite}"></span>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(commandes)}">
+                    <td colspan="5" class="text-center py-5 text-muted">Aucune vente enregistree pour le moment.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
